@@ -1,0 +1,6 @@
+property_type,buildings,sqft_gap_over_25_pct,sqft_gap_median_abs_pct,year_diff_over_5_pct
+Multifamily Housing,12286,2.6,0.0,7.9
+Office,1538,7.6,6.4,14.2
+K-12 School,1127,35.4,18.2,13.2
+Hotel,441,6.1,4.1,13.6
+Non-Refrigerated Warehouse,324,9.9,1.4,14.2
