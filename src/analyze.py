@@ -16,6 +16,20 @@ RES = ROOT / "results"
 OUT = ROOT / "output"
 
 
+# Business-use property types (LL84 / ENERGY STAR names). Leaves out housing,
+# schools, worship, care, and other institutional uses.
+COMMERCIAL = [
+    "Office", "Medical Office", "Bank Branch", "Financial Office", "Hotel",
+    "Retail Store", "Strip Mall", "Enclosed Mall", "Supermarket/Grocery Store",
+    "Food Sales", "Food Service", "Restaurant", "Wholesale Club/Supercenter",
+    "Mixed Use Property", "Non-Refrigerated Warehouse", "Refrigerated Warehouse",
+    "Distribution Center", "Self-Storage Facility", "Manufacturing/Industrial Plant",
+    "Parking", "Vehicle Repair Services", "Automobile Dealership", "Laboratory",
+    "Data Center", "Fitness Center/Health Club/Gym", "Movie Theater",
+    "Personal Services (Health/Beauty, Dry Cleaning, etc)", "Repair Services (Vehicle, Shoe, Locksmith, etc)",
+]
+
+
 def r1(x):
     return round(float(x), 1)
 
@@ -70,7 +84,7 @@ def main():
     either["gap"] = (either.sub_sqft - either.bldgarea) / either.bldgarea
     any_flag = (either.gap.abs() > 0.25) | ((either.sub_year - either.yearbuilt).abs() > 5)
 
-    com = ~either.primary_property_type.isin(["Multifamily Housing", "K-12 School"])
+    com = either.primary_property_type.isin(COMMERCIAL)
     ec = either[com]
     com_flag = (ec.gap.abs() > 0.25) | ((ec.sub_year - ec.yearbuilt).abs() > 5)
 

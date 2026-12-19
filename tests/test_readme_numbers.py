@@ -26,7 +26,7 @@ EXPECTED = {
     "year_newer": f"newer year {S['year_over5_owner_newer_share']}% of the time",
     "round": f"round decade (like 1920) in {S['year_over5_city_round_decade_share']}%",
     "combined": f"{S['any_flag_share']}% of the {n(S['both_n'])} buildings with both fields",
-    "commercial": (f"remaining {n(S['commercial_n'])} buildings (offices, hotels, warehouses, retail, and the like) is "
+    "commercial": (f"For the {n(S['commercial_n'])} business-use buildings (offices, hotels, warehouses, retail, and similar types listed in `COMMERCIAL` in `src/analyze.py`), the rate is "
                    f"{S['commercial_any_flag_share']}%. That's {S['commercial_sqft_gap_over_25']}% on square footage and "
                    f"{S['commercial_year_diff_over_5']}% on year built"),
     "flood": f"{n(S['flood_n'])} of the {n(S['buildings'])} buildings ({S['flood_share']}%)",

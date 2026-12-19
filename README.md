@@ -34,9 +34,9 @@ Data is LL84 report year 2025 (calendar year 2024 energy data) and PLUTO version
 
 **Year built.** Across 18,394 buildings, the years match exactly for 78.1%. They differ by more than 5 years for 9.9% and by more than 20 years for 5.9%. Where they differ by more than 5 years, the owner reports the newer year 69.0% of the time, and the city year is a round decade (like 1920) in 22.8% of those cases.
 
-**Combined.** 16.3% of the 18,392 buildings with both fields would trip at least one flag (square footage off by more than 25% or year built off by more than 5 years). Leaving out multifamily housing and K-12 schools, the rate for the remaining 4,982 buildings (offices, hotels, warehouses, retail, and the like) is 25.1%. That's 12.6% on square footage and 14.2% on year built.
+**Combined.** 16.3% of the 18,392 buildings with both fields would trip at least one flag (square footage off by more than 25% or year built off by more than 5 years). For the 3,793 business-use buildings (offices, hotels, warehouses, retail, and similar types listed in `COMMERCIAL` in `src/analyze.py`), the rate is 23.5%. That's 10.4% on square footage and 14.8% on year built. Multifamily housing has the lowest gaps, with a median square footage gap of 0.0%, which suggests many filers start from the city's own figure.
 
-**Flood.** 1,147 of the 18,468 buildings (6.2%) sit on lots in the 2015 preliminary FEMA flood map. An SOV usually doesn't say that, and PLUTO adds it for free.
+**Flood.** 1,147 of the 18,468 buildings (6.2%) sit on lots in the 2015 preliminary FEMA flood map. PLUTO returns it from the same BBL lookup.
 
 | Property type (300+ buildings) | Buildings | Sqft gap over 25% | Median sqft gap | Year off by 5+ |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Data is LL84 report year 2025 (calendar year 2024 energy data) and PLUTO version
 | Hotel | 441 | 6.1% | 4.1% | 13.6% |
 | Non-Refrigerated Warehouse | 324 | 9.9% | 1.4% | 14.2% |
 
-What this means for intake. For about one in four commercial buildings here, an owner-supplied record and the city record disagree by enough to change a rate or an insured value. Neither record is automatically right. The city's year built is sometimes a rounded estimate. LL84 floor area can leave out or add parking, mechanical space, or a connected annex. So the useful action is to show the underwriter both numbers and ask, not to overwrite the SOV.
+What this means for intake. For about one in four business-use buildings here, an owner-supplied record and the city record disagree by enough to change a rate or an insured value. Neither record is automatically right. The city's year built is sometimes a rounded estimate. LL84 floor area can leave out or add parking, mechanical space, or a connected annex. So the tool puts both numbers in front of the underwriter and leaves the SOV as submitted.
 
 ## How to run
 
